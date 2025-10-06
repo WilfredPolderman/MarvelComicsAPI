@@ -99,7 +99,7 @@ Op Canvas vind je een rubric met de evaluatiecriteria die we hanteren bij het ve
 
 ## AI Gebruik
 
-Deze opdracht bevindt zich in niveau 3 van de AI Assessment Scale, je mag dus gebruik maken van AI maar moet dit niet
+Deze opdracht bevindt zich in niveau 4 van de AI Assessment Scale, je mag dus gebruik maken van AI maar moet dit niet
 verplicht doen.
 
 Alhoewel AI gebruik toegestaan is, raden we dit ten zeerste af.
