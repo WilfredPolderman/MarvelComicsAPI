@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import { MantineProvider } from '@mantine/core'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { SearchProvider } from './context/searchContext'
 import { Routing } from './navigation/routing'
 import '@mantine/core/styles.css'
 
@@ -21,9 +22,11 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <MantineProvider>
-        <BrowserRouter>
-          <Routing />
-        </BrowserRouter>
+        <SearchProvider>
+          <BrowserRouter>
+            <Routing />
+          </BrowserRouter>
+        </SearchProvider>
       </MantineProvider>
     </QueryClientProvider>
   </StrictMode>,

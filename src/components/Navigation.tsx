@@ -14,6 +14,7 @@ export const Navigation: FunctionComponent<NavigationProps> = ({ children }) => 
     { path: '/', label: 'Home'},
     { path: '/characters', label: 'Characters'},
     { path: '/comics', label: 'Comics'},
+    { path: '/creators', label: 'Creators'},
   ];
 
   return (

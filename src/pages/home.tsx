@@ -34,6 +34,14 @@ export const Home: FunctionComponent = () => {
                     >
                         Browse Comics
                     </Button>
+                    <Button
+                        size="lg"
+                        color="#24a005ff"
+                        onClick={() => navigate('/creators')}
+                        style={{ color: '#000000' }}
+                    >
+                        The creators
+                    </Button>
                 </Group>
 
                 </Stack>

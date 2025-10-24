@@ -38,7 +38,6 @@ const fetchApi = async (url: string) => {
   return response.json();
 };
 
-// Marvel API response types
 export interface MarvelResponse<T> {
   code: number;
   status: string;
@@ -89,7 +88,23 @@ export interface MarvelComic {
   }>;
 }
 
-// API functions
+export interface MarvelCreator {
+  id: number;
+  firstName: string;
+  lastName: string;
+  fullName: string;
+  thumbnail: {
+    path: string;
+    extension: string;
+  };
+  comics: {
+    available: number;
+  };
+  series: {
+    available: number;
+  };
+}
+
 export const marvelApi = {
   async getCharacters(params: {
     limit?: number;
@@ -125,10 +140,25 @@ export const marvelApi = {
     };
     
     return fetchApi(buildUrl('/comics', apiParams));
+  },
+
+  async getCreators(params: {
+    limit?: number;
+    offset?: number;
+    nameStartsWith?: string;
+    orderBy?: string;
+  } = {}) {
+    const apiParams: Record<string, string> = {
+      limit: (params.limit || 20).toString(),
+      offset: (params.offset || 0).toString(),
+      ...(params.nameStartsWith && { nameStartsWith: params.nameStartsWith }),
+      ...(params.orderBy && { orderBy: params.orderBy }),
+    };
+    
+    return fetchApi(buildUrl('/creators', apiParams));
   }
 };
 
-//Image reciever 
 export const getHighResImageUrl = (thumbnail: { path: string; extension: string }) => {
   return `${thumbnail.path}/portrait_uncanny.${thumbnail.extension}`;
 };
