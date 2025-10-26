@@ -1,7 +1,7 @@
 import { FunctionComponent, useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { marvelApi, getHighResImageUrl } from "../utils/marvelApi";
-import { Card, Image, Text, Badge, Group, SimpleGrid, TextInput, Button } from '@mantine/core';
+import { Card, Image, Text, Badge, Group, SimpleGrid, TextInput, Button, Loader, Center } from '@mantine/core';
 import { useSearch } from "../context/searchContext";
 
 export const Creators: FunctionComponent = () => {
@@ -10,7 +10,7 @@ export const Creators: FunctionComponent = () => {
     
     useEffect(() => setCurrentPage(0), [searchTerm]);
     
-    const { data } = useQuery({
+    const { data, isLoading } = useQuery({
         queryKey: ['creators', currentPage, searchTerm],
         queryFn: () => marvelApi.getCreators({
             limit: 20,
@@ -24,6 +24,23 @@ export const Creators: FunctionComponent = () => {
     if (creators.length > 0) {
         console.log('Creator data:', creators[0]);
         console.log('Creator keys:', Object.keys(creators[0]));
+    }
+
+    if (isLoading) {
+        return (
+            <div style={{ padding: '75px' }}>
+                <TextInput
+                    placeholder="Search creators..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.currentTarget.value)}
+                    mb="md"
+                    size="lg"
+                />
+                <Center mt="xl">
+                    <Loader size="lg" />
+                </Center>
+            </div>
+        );
     }
 
     return (
